@@ -1,3 +1,4 @@
+using System.Reflection;
 using Cyfrinair.Core;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
@@ -11,8 +12,10 @@ builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer((document, context, cancellationToken) =>
     {
+        var assembly = typeof(Program).Assembly;
+        var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
         document.Info.Title = "Cyfrinair.Cymru API";
-        document.Info.Version = "0.0.1-beta";
+        document.Info.Version = version;
         document.Info.Description =
             "API ar gyfer creu cyfrineiriau cyfrinymadroddion Cymraeg a rhifau PIN. <br>" 
             + "API for generating passwords, Welsh passphrases and PINs";
