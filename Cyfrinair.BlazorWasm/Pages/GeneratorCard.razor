@@ -2,22 +2,22 @@
 @inject IClipboardCapability ClipboardCapability
 
 <section class="generator-card" aria-label="Cynhyrchydd cyfrineiriau, brawddegau cudd a PIN">
-    <div class="generator-tabs" role="tablist" aria-label="Math o gynhyrchydd">
+    <div class="generator-tabs" role="group" aria-label="Math o gynhyrchydd">
         <button class="@GetTabClass(GeneratorType.Password)"
-                role="tab"
-                aria-selected="@(_activeGenerator == GeneratorType.Password)"
+                type="button"
+                aria-pressed="@(_activeGenerator == GeneratorType.Password)"
                 @onclick="() => SetGenerator(GeneratorType.Password)">
             Cyfrinair
         </button>
         <button class="@GetTabClass(GeneratorType.Passphrase)"
-                role="tab"
-                aria-selected="@(_activeGenerator == GeneratorType.Passphrase)"
+                type="button"
+                aria-pressed="@(_activeGenerator == GeneratorType.Passphrase)"
                 @onclick="() => SetGenerator(GeneratorType.Passphrase)">
             Brawddeg Cudd
         </button>
         <button class="@GetTabClass(GeneratorType.Pin)"
-                role="tab"
-                aria-selected="@(_activeGenerator == GeneratorType.Pin)"
+                type="button"
+                aria-pressed="@(_activeGenerator == GeneratorType.Pin)"
                 @onclick="() => SetGenerator(GeneratorType.Pin)">
             PIN
         </button>
