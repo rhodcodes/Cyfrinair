@@ -1,239 +1,336 @@
-﻿@page "/"
+@page "/"
 @using Cyfrinair.Core
-@inject Password PasswordGenerator
-@inject Passphrase PassphraseGenerator
-@inject Pin PinGenerator
 @inject IClipboardCapability ClipboardCapability
 
-<PageTitle>Cyfrinair - Security Generator</PageTitle>
+<PageTitle>Cyfrinair - Cynhyrchydd Cyfrineiriau</PageTitle>
 
-<div class="container mt-5">
-    <h1>Cyfrinair.Cymru</h1>
-    <p>Cynhyrchydd cyfrineiriau, cyfrinymadroddion, a rhifau PIN.</p>
+<main class="generator-page">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Hafan Cyfrinair">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span>Cyfrinair</span>
+        </a>
+        <span class="status-label">Wedi'i greu'n lleol</span>
+    </header>
 
-    <!-- Tab Navigation -->
-    <ul class="nav nav-tabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="password-tab" data-bs-toggle="tab" data-bs-target="#password" type="button" role="tab">Cyfrineiriau</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="passphrase-tab" data-bs-toggle="tab" data-bs-target="#passphrase" type="button" role="tab">Cyfrinymadroddion</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="pin-tab" data-bs-toggle="tab" data-bs-target="#pin" type="button" role="tab">Rhifau PIN</button>
-        </li>
-    </ul>
+    <section class="generator-intro" aria-labelledby="generator-title">
+        <p class="eyebrow">Preifat o'r cychwyn</p>
+        <h1 id="generator-title">Cyfrinachau gwell,<br /><span>wedi'u gwneud yn syml.</span></h1>
+        <p>
+            Crëwch gyfrineiriau cryf, unigryw a chyfrinymadroddion cofiadwy heb
+            anfon dim o'ch porwr.
+        </p>
+    </section>
 
-    <!-- Tab Content -->
-    <div class="tab-content">
-        <!-- Passwords Tab -->
-        <div class="tab-pane fade show active" id="password" role="tabpanel">
-            <div class="card mt-3">
-                <div class="card-body">
-                    <h5 class="card-title">Cyfrinair</h5>
-                    
-                    <div class="mb-3">
-                        <label for="passwordLength"
-                               class="form-label">Hyd</label>
-                        <input type="number"
-                               class="form-control"
-                               id="passwordLength"
-                               @bind="passwordLength"
-                               min="1"
-                               max="128"/>
-                    </div>
+    <section class="generator-card" aria-label="Cynhyrchydd cyfrineiriau, brawddegau cudd a PIN">
+        <div class="generator-tabs" role="tablist" aria-label="Math o gynhyrchydd">
+            <button class="@GetTabClass(GeneratorType.Password)"
+                    role="tab"
+                    aria-selected="@(_activeGenerator == GeneratorType.Password)"
+                    @onclick="() => SetGenerator(GeneratorType.Password)">
+                Cyfrinair
+            </button>
+            <button class="@GetTabClass(GeneratorType.Passphrase)"
+                    role="tab"
+                    aria-selected="@(_activeGenerator == GeneratorType.Passphrase)"
+                    @onclick="() => SetGenerator(GeneratorType.Passphrase)">
+                Brawddeg Cudd
+            </button>
+            <button class="@GetTabClass(GeneratorType.Pin)"
+                    role="tab"
+                    aria-selected="@(_activeGenerator == GeneratorType.Pin)"
+                    @onclick="() => SetGenerator(GeneratorType.Pin)">
+                PIN
+            </button>
+        </div>
 
-                    <div class="form-check mb-2">
-                        <input type="checkbox" class="form-check-input" id="includeDigits" @bind="includeDigits" />
-                        <label class="form-check-label" for="includeDigits">Cynnwys Rhifau?</label>
-                    </div>
-
-                    <div class="form-check mb-2">
-                        <input type="checkbox" class="form-check-input" id="includeSymbols" @bind="includeSymbols" />
-                        <label class="form-check-label" for="includeSymbols">Cynnwys Symbolau? (!@@#$%^&amp;*+)</label>
-                    </div>
-
-                    <div class="form-check mb-3">
-                        <input type="checkbox" class="form-check-input" id="includeAmbiguous" @bind="includeAmbiguous" />
-                        <label class="form-check-label" for="includeAmbiguous">Cynnwys Nodau Amwys? (ilLoO)</label>
-                    </div>
-
-                    <button class="btn btn-primary" @onclick="GeneratePassword">Creu Cyfrinair</button>
-
-                    @if (!string.IsNullOrEmpty(generatedPassword))
-                    {
-                        <div class="mt-3">
-                            <div class="alert alert-success" role="alert">
-                                <strong>Cyfrinair:</strong>
-                                <div class="mt-2">
-                                    <code>@generatedPassword</code>
-                                    <button class="btn btn-sm btn-outline-secondary ms-2" @onclick="() => CopyToClipboard(generatedPassword)">Copy</button>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                </div>
+        <div class="generator-output">
+            <div class="output-heading">
+                <span>Eich @GeneratorLabel newydd</span>
+                                <span class="local-indicator"><span aria-hidden="true"></span> Yn lleol yn unig</span>
+            </div>
+            <div class="output-value" aria-live="polite">@CurrentOutput</div>
+            <div class="output-actions">
+                <button class="primary-button" @onclick="GenerateCurrent">
+                    <span aria-hidden="true">↻</span>
+                    Cynhyrchu
+                </button>
+                <button class="secondary-button"
+                        disabled="@string.IsNullOrEmpty(CurrentOutput)"
+                        @onclick="CopyCurrent">
+                    <span aria-hidden="true">📝</span>
+                    Copïo
+                </button>
             </div>
         </div>
 
-        <!-- Passphrases Tab -->
-        <div class="tab-pane fade" id="passphrase" role="tabpanel">
-            <div class="card mt-3">
-                <div class="card-body">
-                    <h5 class="card-title">Cyfrinymadroddion</h5>
-                    
-                    <div class="mb-3">
-                        <label for="wordCount" class="form-label">Sawl Gair? (4)</label>
-                        <input type="number" class="form-control" id="wordCount" @bind="wordCount" min="1" max="20" />
+        <div class="generator-settings">
+            @if (_activeGenerator == GeneratorType.Password)
+            {
+                <div class="settings-heading">
+                    <div>
+                        <p class="settings-eyebrow">Gosodiadau cyfrinair</p>
+                        <h2>Gwnewch e'n eiddo i chi</h2>
                     </div>
-
-                    <div class="mb-3">
-                        <label for="separator" class="form-label">Gwahanydd (-) </label>
-                        <!--input type="text" class="form-control" id="separator" @bind="separator" maxlength="1" /-->
-                        <select class="form-select"
-                                id="separator"
-                                @bind="separator">
-                            <option value="-">-</option>
-                            <option value=" "> </option>
-                            <option value="|">|</option>
-                            <option value="&"> & </option>
-                            <option value="*"> * </option>
-                            <option value="!"> ! </option>
-                            <option value="?"> ? </option>
-                            <option value="~"> ~ </option>
-                            <option value="^"> ^ </option>
-                            <option value="="> = </option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="casing" class="form-label">Priflythrennau?</label>
-                        <select class="form-select" id="casing" @bind="selectedCasing">
-                            <option value="Upper">Llythrennau Mawr</option>
-                            <option value="Lower">Llythrennau Bach</option>
-                            <option value="Random">Cymysg</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="digitPlacement" class="form-label">Digit Placement</label>
-                        <select class="form-select" id="digitPlacement" @bind="selectedDigitPlacement">
-                            <option value="Once">Once</option>
-                            <option value="None">None</option>
-                            <option value="EveryWord">Every Word</option>
-                        </select>
-                    </div>
-
-                    <button class="btn btn-primary" @onclick="GeneratePassphrase">Generate Passphrase</button>
-
-                    @if (!string.IsNullOrEmpty(generatedPassphrase))
-                    {
-                        <div class="mt-3">
-                            <div class="alert alert-success" role="alert">
-                                <strong>Generated Passphrase:</strong>
-                                <div class="mt-2">
-                                    <code>@generatedPassphrase</code>
-                                    <button class="btn btn-sm btn-outline-secondary ms-2" @onclick="() => CopyToClipboard(generatedPassphrase)">Copy</button>
-                                </div>
-                            </div>
-                        </div>
-                    }
+                    <span class="setting-summary">@_passwordLength nod</span>
                 </div>
-            </div>
+
+                <label class="range-control" for="password-length">
+                    <span>
+                        <span class="field-label">Hyd</span>
+                        <output for="password-length">@_passwordLength</output>
+                    </span>
+                    <input id="password-length"
+                           type="range"
+                           min="8"
+                           max="64"
+                           @bind="_passwordLength"
+                           @bind:event="oninput"
+                           @bind:after="GeneratePassword" />
+                </label>
+
+                <div class="option-grid">
+                    <label class="toggle-option">
+                        <input type="checkbox" @bind="_includeDigits" @bind:after="GeneratePassword" />
+                        <span class="toggle" aria-hidden="true"></span>
+                        <span>
+                            <strong>Rhifau</strong>
+                            <small>234679</small>
+                        </span>
+                    </label>
+                    <label class="toggle-option">
+                        <input type="checkbox" @bind="_includeSymbols" @bind:after="GeneratePassword" />
+                        <span class="toggle" aria-hidden="true"></span>
+                        <span>
+                            <strong>Symbolau</strong>
+                            <small>! @@ # $ %</small>
+                        </span>
+                    </label>
+                    <label class="toggle-option">
+                        <input type="checkbox" @bind="_includeAmbiguous" @bind:after="GeneratePassword" />
+                        <span class="toggle" aria-hidden="true"></span>
+                        <span>
+                            <strong>Nodau tebyg</strong>
+                            <small>ilLoO</small>
+                        </span>
+                    </label>
+                </div>
+            }
+            else if (_activeGenerator == GeneratorType.Passphrase)
+            {
+                <div class="settings-heading">
+                    <div>
+                        <p class="settings-eyebrow">Gosodiadau cyfrinymadrodd</p>
+                        <h2>Hawdd ei gofio</h2>
+                    </div>
+                    <span class="setting-summary">@_wordCount gair</span>
+                </div>
+
+                <div class="field-grid">
+                    <label class="select-control" for="word-count">
+                        <span class="field-label">Geiriau</span>
+                        <select id="word-count" @bind="_wordCount" @bind:after="GeneratePassphrase">
+                            @for (var count = 3; count <= 8; count++)
+                            {
+                                <option value="@count">@count</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="select-control" for="separator">
+                        <span class="field-label">Gwahanydd</span>
+                        <select id="separator" @bind="_separator" @bind:after="GeneratePassphrase">
+                                                    <option value="-">Cysylltnod -</option>
+                                                    <option value=".">Atalnod llawn .</option>
+                                                    <option value="_">Tanlinell _</option>
+                                                    <option value=" ">Bwlch</option>
+                        </select>
+                    </label>
+                    <label class="select-control" for="casing">
+                        <span class="field-label">Priflythrennau</span>
+                        <select id="casing" @bind="_selectedCasing" @bind:after="GeneratePassphrase">
+                                                    <option value="Upper">Priflythyren gyntaf</option>
+                                                    <option value="Lower">Llythrennau bach</option>
+                                                    <option value="Random">Cymysg</option>
+                        </select>
+                    </label>
+                    <label class="select-control" for="digits">
+                        <span class="field-label">Rhifau</span>
+                        <select id="digits" @bind="_selectedDigitPlacement" @bind:after="GeneratePassphrase">
+                                                    <option value="Once">Unwaith</option>
+                                                    <option value="None">Dim</option>
+                                                    <option value="EveryWord">Pob gair</option>
+                        </select>
+                    </label>
+                </div>
+            }
+            else
+            {
+                <div class="settings-heading">
+                    <div>
+                        <p class="settings-eyebrow">Gosodiadau PIN</p>
+                        <h2>Syml a diogel</h2>
+                    </div>
+                    <span class="setting-summary">@_pinLength digid</span>
+                </div>
+
+                <label class="range-control" for="pin-length">
+                    <span>
+                        <span class="field-label">Hyd</span>
+                        <output for="pin-length">@_pinLength</output>
+                    </span>
+                    <input id="pin-length"
+                           type="range"
+                           min="4"
+                           max="16"
+                           @bind="_pinLength"
+                           @bind:event="oninput"
+                           @bind:after="GeneratePin" />
+                </label>
+            }
         </div>
 
-        <!-- PIN Tab -->
-        <div class="tab-pane fade" id="pin" role="tabpanel">
-            <div class="card mt-3">
-                <div class="card-body">
-                    <h5 class="card-title">PIN Number Generator</h5>
-                    
-                    <div class="mb-3">
-                        <label for="pinLength" class="form-label">PIN Length</label>
-                        <input type="number" class="form-control" id="pinLength" @bind="pinLength" min="1" max="32" />
-                    </div>
+        <p class="generator-note">
+            <span aria-hidden="true">✦</span>
+            Ni chaiff dim ei storio na'i anfon i weinydd.
+        </p>
+    </section>
 
-                    <button class="btn btn-primary" @onclick="GeneratePin">Generate PIN</button>
-
-                    @if (!string.IsNullOrEmpty(generatedPin))
-                    {
-                        <div class="mt-3">
-                            <div class="alert alert-success" role="alert">
-                                <strong>Generated PIN:</strong>
-                                <div class="mt-2">
-                                    <code>@generatedPin</code>
-                                    <button class="btn btn-sm btn-outline-secondary ms-2" @onclick="() => CopyToClipboard(generatedPin)">Copy</button>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </div>
+    <section class="security-guide" aria-labelledby="security-guide-title">
+        <p class="eyebrow">Arferion da</p>
+        <h2 id="security-guide-title">Cadwch eich cyfrifon yn ddiogel</h2>
+        <div class="security-guide-grid">
+            <section class="security-guide-item" aria-labelledby="strong-passwords-title">
+                <h3 id="strong-passwords-title">Cyfrineiriau cryf ac unigryw</h3>
+                <p>
+                    Defnyddiwch gyfrinair hir, ar hap ac unigryw ar gyfer pob cyfrif.
+                    Gall rheolwr cyfrineiriau eich helpu i'w storio'n ddiogel, ac mae
+                    dilysu dau gam yn ychwanegu haen arall o ddiogelwch.
+                </p>
+            </section>
+            <section class="security-guide-item" aria-labelledby="passphrases-title">
+                <h3 id="passphrases-title">Cyfrinymadroddion cofiadwy</h3>
+                <p>
+                    Mae cyfrinymadrodd yn cyfuno geiriau a ddewisir ar hap. Gall sawl
+                    gair anghysylltiedig fod yn haws i'w cofio; mae ychwanegu rhagor
+                    o eiriau ar hap yn gwneud y cyfrinymadrodd yn gryfach.
+                </p>
+            </section>
+            <section class="security-guide-item" aria-labelledby="local-generation-title">
+                <h3 id="local-generation-title">Wedi'u creu ar eich dyfais</h3>
+                <p>
+                    Mae eich porwr yn lawrlwytho'r ap ac yn creu'r cyfrineiriau ar eich
+                    dyfais. Nid yw'r wefan yn eu hanfon i weinydd nac yn eu cadw yno.
+                    Os byddwch yn eu copïo, gall apiau eraill neu wasanaethau sy'n
+                    cysoni'r clipfwrdd gael mynediad atynt.
+                </p>
+            </section>
         </div>
-    </div>
-</div>
+    </section>
+
+    <footer class="site-footer">
+        <span>Cyfrinair.Cymru</span>
+        <span>Offer diogelwch ffynhonnell agored</span>
+    </footer>
+</main>
 
 @code {
-    // Password options
-    private int passwordLength = 25;
-    private bool includeDigits = true;
-    private bool includeSymbols = false;
-    private bool includeAmbiguous = false;
+    private enum GeneratorType
+    {
+        Password,
+        Passphrase,
+        Pin
+    }
 
-    // Passphrase options
-    private int wordCount = 4;
-    private string separator = "-";
-    private string selectedCasing = "Upper";
-    private string selectedDigitPlacement = "Once";
+    private GeneratorType _activeGenerator = GeneratorType.Password;
+    private int _passwordLength = 25;
+    private bool _includeDigits = true;
+    private bool _includeSymbols;
+    private bool _includeAmbiguous;
+    private int _wordCount = 4;
+    private int _pinLength = 6;
+    private string _separator = "-";
+    private string _selectedCasing = "Upper";
+    private string _selectedDigitPlacement = "Once";
 
-    // PIN options
-    private int pinLength = 6;
+    private string CurrentOutput { get; set; } = string.Empty;
 
-    // Generated results
-    private string generatedPassword = string.Empty;
-    private string generatedPassphrase = string.Empty;
-    private string generatedPin = string.Empty;
+    private string GeneratorLabel => _activeGenerator switch
+    {
+        GeneratorType.Password => "cyfrinair",
+        GeneratorType.Passphrase => "cyfrinymadrodd",
+        GeneratorType.Pin => "PIN",
+        _ => "cyfrinach"
+    };
+
+    protected override void OnInitialized()
+    {
+        GeneratePassword();
+    }
+
+    private string GetTabClass(GeneratorType generator)
+    {
+        return _activeGenerator == generator ? "generator-tab active" : "generator-tab";
+    }
+
+    private void SetGenerator(GeneratorType generator)
+    {
+        _activeGenerator = generator;
+        GenerateCurrent();
+    }
+
+    private void GenerateCurrent()
+    {
+        if (_activeGenerator == GeneratorType.Password)
+        {
+            GeneratePassword();
+        }
+        else if (_activeGenerator == GeneratorType.Passphrase)
+        {
+            GeneratePassphrase();
+        }
+        else
+        {
+            GeneratePin();
+        }
+    }
 
     private void GeneratePassword()
     {
         var options = new PasswordOptions
         {
-            Length = passwordLength,
-            IncludeDigits = includeDigits,
-            IncludeSymbols = includeSymbols,
-            IncludeAmbiguousChars = includeAmbiguous
+            Length = _passwordLength,
+            IncludeDigits = _includeDigits,
+            IncludeSymbols = _includeSymbols,
+            IncludeAmbiguousChars = _includeAmbiguous
         };
-        var generator = new Password(options);
-        generatedPassword = generator.Generate();
+
+        CurrentOutput = new Password(options).Generate();
     }
 
     private void GeneratePassphrase()
     {
-        var casingOption = Enum.Parse<CasingOption>(selectedCasing);
-        var digitOption = Enum.Parse<DigitPlacementOption>(selectedDigitPlacement);
         var options = new PassphraseOptions
         {
-            Words = wordCount,
-            Separator = separator.Length > 0 ? separator[0] : '-',
-            Casing = casingOption,
-            DigitPlacement = digitOption
+            Words = _wordCount,
+            Separator = _separator.Length > 0 ? _separator[0] : '-',
+            Casing = Enum.Parse<CasingOption>(_selectedCasing),
+            DigitPlacement = Enum.Parse<DigitPlacementOption>(_selectedDigitPlacement)
         };
-        var generator = new Passphrase(options);
-        generatedPassphrase = generator.Generate();
+
+        CurrentOutput = new Passphrase(options).Generate();
     }
 
     private void GeneratePin()
     {
-        generatedPin = PinGenerator.Generate(pinLength);
+        CurrentOutput = new Pin().Generate(_pinLength);
     }
 
-    private async Task CopyToClipboard(string textToCopy)
+    private async Task CopyCurrent()
     {
-        if (!string.IsNullOrEmpty(textToCopy))
+        if (!string.IsNullOrEmpty(CurrentOutput))
         {
             await using var clipboard = await ClipboardCapability.GetClipboardAsync();
-            await clipboard.WriteTextAsync(textToCopy);
-            
+            await clipboard.WriteTextAsync(CurrentOutput);
         }
     }
 }
