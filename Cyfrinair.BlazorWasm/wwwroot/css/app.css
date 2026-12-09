@@ -163,12 +163,30 @@ a {
 }
 
 .status-label,
-.eyebrow,
-.site-footer {
+.eyebrow {
     color: var(--muted);
     font-size: 0.7rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
+}
+
+.site-footer {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem 2rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.footer-attribution {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 64rem;
+}
+
+.footer-attribution p {
+    margin: 0;
 }
 
 .status-label::before {
