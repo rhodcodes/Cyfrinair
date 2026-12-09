@@ -17,7 +17,7 @@ builder.Services.AddOpenApi(options =>
         document.Info.Title = "Cyfrinair.Cymru API";
         document.Info.Version = version;
         document.Info.Description =
-            "API ar gyfer creu cyfrineiriau cyfrinymadroddion Cymraeg a rhifau PIN. <br>" 
+            "API ar gyfer creu cyfrineiriau, ymadroddion cyfrinachol Cymraeg a rhifau PIN. <br>"
             + "API for generating passwords, Welsh passphrases and PINs";
         
         return Task.CompletedTask;

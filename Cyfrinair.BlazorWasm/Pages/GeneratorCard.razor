@@ -1,7 +1,7 @@
 @using Cyfrinair.Core
 @inject IClipboardCapability ClipboardCapability
 
-<section class="generator-card" aria-label="Cynhyrchydd cyfrineiriau, brawddegau cudd a PIN">
+<section class="generator-card" aria-label="Cynhyrchydd cyfrineiriau, ymadroddion cyfrinachol a PIN">
     <div class="generator-tabs" role="group" aria-label="Math o gynhyrchydd">
         <button class="@GetTabClass(GeneratorType.Password)"
                 type="button"
@@ -13,7 +13,7 @@
                 type="button"
                 aria-pressed="@(_activeGenerator == GeneratorType.Passphrase)"
                 @onclick="() => SetGenerator(GeneratorType.Passphrase)">
-            Brawddeg Cudd
+            Ymadrodd Cyfrinachol
         </button>
         <button class="@GetTabClass(GeneratorType.Pin)"
                 type="button"
@@ -103,7 +103,7 @@
         {
             <div class="settings-heading">
                 <div>
-                    <p class="settings-eyebrow">Gosodiadau cyfrinymadrodd</p>
+                    <p class="settings-eyebrow">Gosodiadau ymadrodd cyfrinachol</p>
                     <h2>Hawdd ei gofio</h2>
                 </div>
                 <span class="setting-summary">@_wordCount gair</span>
@@ -205,7 +205,7 @@
     private string GeneratorLabel => _activeGenerator switch
     {
         GeneratorType.Password => "cyfrinair",
-        GeneratorType.Passphrase => "cyfrinymadrodd",
+        GeneratorType.Passphrase => "ymadrodd cyfrinachol",
         GeneratorType.Pin => "PIN",
         _ => "cyfrinach"
     };
