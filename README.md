@@ -46,7 +46,7 @@ dotnet run --project Cyfrinair.BlazorWasm
 Run the test suite with:
 
 ```sh
-dotnet test Cyfrinair.slnx
+dotnet test --solution Cyfrinair.slnx
 ```
 
 ## API
