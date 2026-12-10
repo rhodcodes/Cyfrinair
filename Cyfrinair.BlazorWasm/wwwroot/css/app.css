@@ -78,6 +78,220 @@ button {
     text-decoration: none;
 }
 
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.site-nav a {
+    padding: 0.5rem 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a.active {
+    color: var(--neon);
+}
+
+.site-nav a.active {
+    box-shadow: inset 0 -1px var(--neon);
+}
+
+.api-examples-page {
+    display: flex;
+    width: 100%;
+    max-width: 100rem;
+    margin: 0 auto;
+}
+
+.api-examples-page .generator-intro {
+    margin-bottom: 2rem;
+}
+
+.api-examples-page .generator-intro code,
+.api-overview code,
+.api-example td code {
+    color: var(--neon);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.9em;
+}
+
+.api-overview,
+.api-example {
+    width: min(100%, 56rem);
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: rgba(20, 23, 36, 0.92);
+}
+
+.api-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.api-overview p {
+    margin: 0;
+    color: var(--primary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.api-overview .primary-button {
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.api-examples-list {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    margin: 2rem auto 0;
+}
+
+.api-example {
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.api-example > .settings-eyebrow {
+    margin-bottom: 0.4rem;
+}
+
+.api-example h2 {
+    margin: 0 0 0.5rem;
+    color: var(--neon);
+    font-family: "Cal Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.api-example h3 {
+    margin: 1.5rem 0 0.65rem;
+    color: var(--soft-highlight);
+    font-size: 0.9rem;
+}
+
+.api-endpoint {
+    display: inline-block;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: rgba(11, 13, 22, 0.65);
+    color: var(--neon);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.85rem;
+}
+
+.api-table-wrap {
+    overflow-x: auto;
+}
+
+.api-example table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--primary);
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.api-example th,
+.api-example td {
+    padding: 0.7rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.api-example th {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.api-example td:first-child {
+    overflow-wrap: anywhere;
+}
+
+.api-example pre {
+    max-width: 100%;
+    padding: 0.9rem 1rem;
+    margin: 0;
+    overflow-x: auto;
+    border: 1px solid rgba(198, 160, 255, 0.2);
+    border-radius: 0.5rem;
+    background: rgba(11, 13, 22, 0.75);
+    color: var(--soft-highlight);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.api-example pre code {
+    font: inherit;
+}
+
+.api-code-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.api-code-grid pre {
+    min-height: 5rem;
+}
+
+.api-https-note {
+    width: min(100%, 56rem);
+    margin: 1.25rem auto 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.api-privacy-note {
+    width: min(100%, 56rem);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem auto 0;
+    border-left: 3px solid var(--highlight);
+    border-radius: 0 0.75rem 0.75rem 0;
+    background: rgba(255, 106, 156, 0.06);
+}
+
+.api-privacy-note h2 {
+    margin: 0 0 0.5rem;
+    color: var(--soft-highlight);
+    font-size: 1rem;
+}
+
+.api-privacy-note p {
+    margin: 0 0 1rem;
+    color: var(--primary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.api-privacy-note pre {
+    max-width: 100%;
+    padding: 0.9rem 1rem;
+    margin: 0;
+    overflow-x: auto;
+    border: 1px solid rgba(198, 160, 255, 0.2);
+    border-radius: 0.5rem;
+    background: rgba(11, 13, 22, 0.75);
+    color: var(--soft-highlight);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    white-space: pre;
+}
+
 .loading-screen {
     display: flex;
     min-height: 100vh;
@@ -680,6 +894,12 @@ input[type="range"] {
         margin: 0 auto;
     }
 
+    .api-examples-page {
+        display: flex;
+        grid-template-columns: none;
+        grid-template-rows: none;
+    }
+
     .site-header,
     .api-banner,
     .security-guide,
@@ -727,10 +947,25 @@ input[type="range"] {
         gap: 1rem;
     }
 
+    .site-nav {
+        gap: 0.75rem;
+    }
+
+    .site-nav a {
+        font-size: 0.7rem;
+    }
+
     .api-banner {
         flex-direction: column;
         align-items: flex-start;
         gap: 1.25rem;
+        padding: 1.25rem;
+    }
+
+    .api-overview {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
         padding: 1.25rem;
     }
 

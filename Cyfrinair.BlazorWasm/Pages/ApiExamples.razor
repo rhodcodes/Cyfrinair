@@ -1,0 +1,159 @@
+@page "/engrheifftiau-api"
+
+<PageTitle>Enghreifftiau API - Cyfrinair.Cymru</PageTitle>
+
+<main class="generator-page api-examples-page">
+    <SiteNavigation />
+
+    <section class="generator-intro" aria-labelledby="api-examples-title">
+        <p class="eyebrow">API i ddatblygwyr</p>
+        <h1 id="api-examples-title">Enghreifftiau<br /><span>API</span></h1>
+        <p>
+            Creu cyfrineiriau, ymadroddion cyfrinachol Cymraeg a PINs o'ch rhaglenni neu sgriptiau.
+            Mae pob endpoint yn defnyddio <code>GET</code> ac yn dychwelyd arae JSON o linynnau.
+        </p>
+    </section>
+
+    <aside class="api-overview" aria-label="Gwybodaeth gyffredinol am yr API">
+        <p>
+            Mae'r paramedr llwybr <code>quantity</code> yn ddewisol: mae'n cynhyrchu un gwerth yn ddiofyn,
+            a rhaid iddo fod rhwng <code>1</code> a <code>1000</code>. Mae'r paramedrau eraill yn baramedrau ymholiad.
+            Mae gwerthoedd annilys yn dychwelyd <code>400 Bad Request</code>.
+        </p>
+        <a class="primary-button" href="https://api.cyfrinair.cymru/docs" target="_blank" rel="noopener noreferrer">
+            Dogfennaeth ryngweithiol
+        </a>
+    </aside>
+
+    <div class="api-examples-list">
+        <section class="api-example" aria-labelledby="password-api-title">
+            <p class="settings-eyebrow">/password</p>
+            <h2 id="password-api-title">Cyfrineiriau</h2>
+            <code class="api-endpoint">GET /password/{quantity?}</code>
+            <div class="api-parameters">
+                <h3>Paramedrau ymholiad</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Enw</th><th>Diofyn</th><th>Disgrifiad</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>length</code></td><td><code>25</code></td><td>Nifer y nodau (rhwng 5 a 1000).</td></tr>
+                            <tr><td><code>includeDigits</code></td><td><code>true</code></td><td>Cynnwys digidau.</td></tr>
+                            <tr><td><code>includeSymbols</code></td><td><code>true</code></td><td>Cynnwys symbolau.</td></tr>
+                            <tr><td><code>includeAmbiguousChars</code></td><td><code>false</code></td><td>Cynnwys nodau sy'n anodd eu gwahaniaethu.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="api-code-grid">
+                <div>
+                    <h3>curl</h3>
+                    <pre><code>curl 'https://api.cyfrinair.cymru/password/2?length=20&amp;includeSymbols=false'</code></pre>
+                </div>
+                <div>
+                    <h3>PowerShell</h3>
+                    <pre><code>Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/2?length=20&amp;includeSymbols=false'</code></pre>
+                </div>
+            </div>
+            <h3>Enghraifft o ymateb</h3>
+            <pre><code>["aa4URRCkjvRZAUUWhyE3", "mrMIvGefhpdQe4ymXkxC"]</code></pre>
+        </section>
+
+        <section class="api-example" aria-labelledby="passphrase-api-title">
+            <p class="settings-eyebrow">/passphrase</p>
+            <h2 id="passphrase-api-title">Ymadroddion cyfrinachol Cymraeg</h2>
+            <code class="api-endpoint">GET /passphrase/{quantity?}</code>
+            <div class="api-parameters">
+                <h3>Paramedrau ymholiad</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Enw</th><th>Diofyn</th><th>Disgrifiad</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>words</code></td><td><code>4</code></td><td>Nifer y geiriau ym mhob ymadrodd (rhwng 1 a 1000).</td></tr>
+                            <tr><td><code>separator</code></td><td><code>-</code></td><td>Un nod ASCII i'w osod rhwng geiriau.</td></tr>
+                            <tr><td><code>digitPlacement</code></td><td><code>Once</code></td><td>Lleoliad y digid: <code>Once</code>, <code>None</code> neu <code>EveryWord</code>.</td></tr>
+                            <tr><td><code>casing</code></td><td><code>Upper</code></td><td>Priflythrennau: <code>Upper</code> (priflythyren gyntaf), <code>Lower</code> neu <code>Random</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="api-code-grid">
+                <div>
+                    <h3>curl</h3>
+                    <pre><code>curl 'https://api.cyfrinair.cymru/passphrase/2?words=5&amp;separator=&gt;&amp;digitPlacement=EveryWord&amp;casing=Lower'</code></pre>
+                </div>
+                <div>
+                    <h3>PowerShell</h3>
+                    <pre><code>Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/passphrase/2?words=5&amp;separator=&gt;&amp;digitPlacement=EveryWord&amp;casing=Lower'</code></pre>
+                </div>
+            </div>
+            <h3>Enghraifft o ymateb</h3>
+            <pre><code>["brofiad9&gt;gwir1&gt;gwledig3&gt;berfformio5&gt;cerddi0", "atoch6&gt;ceir9&gt;undeb5&gt;parcio4&gt;popeth0"]</code></pre>
+        </section>
+
+        <section class="api-example" aria-labelledby="pin-api-title">
+            <p class="settings-eyebrow">/pin</p>
+            <h2 id="pin-api-title">PINs</h2>
+            <code class="api-endpoint">GET /pin/{quantity?}</code>
+            <div class="api-parameters">
+                <h3>Paramedrau ymholiad</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Enw</th><th>Diofyn</th><th>Disgrifiad</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>length</code></td><td><code>4</code></td><td>Nifer y digidau ym mhob PIN (rhwng 1 a 1000).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="api-code-grid">
+                <div>
+                    <h3>curl</h3>
+                    <pre><code>curl 'https://api.cyfrinair.cymru/pin/3?length=6'</code></pre>
+                </div>
+                <div>
+                    <h3>PowerShell</h3>
+                    <pre><code>Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/pin/3?length=6'</code></pre>
+                </div>
+            </div>
+            <h3>Enghraifft o ymateb</h3>
+            <pre><code>["482061", "739514", "205873"]</code></pre>
+        </section>
+    </div>
+
+    <aside class="api-privacy-note" aria-labelledby="api-privacy-title">
+        <h2 id="api-privacy-title">Ystyriwch breifatrwydd yr API</h2>
+        <p>
+            Mae'r API yn creu gwerthoedd ar y gweinydd, felly gall y gweinydd weld pob gwerth y mae'n ei ddychwelyd.
+            Gall logiau gan y platfform cynnal neu wasanaethau cyfryngol hefyd gofnodi manylion ceisiadau.
+            Gallwch ofyn am sawl ymgeisydd a dewis un yn lleol, ond nid yw hyn yn cuddio'r rhestr ymgeiswyr oddi wrth y gweinydd.
+        </p>
+        <pre><code>$response = Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/100' | Get-SecureRandom -Count 1</code></pre>
+    </aside>
+
+    <p class="api-https-note">Defnyddiwch HTTPS wrth alw'r API a gynhelir.</p>
+
+    <footer class="site-footer">
+        <div class="footer-attribution">
+            <p>
+                © @DateTime.Now.Year Rhodri Lloyd-Evans.
+                <a href="https://github.com/rhodcodes/Cyfrinair/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Trwydded MIT</a>.
+            </p>
+            <p>
+                Rhestr eiriau yn seiliedig ar
+                <a href="https://github.com/techiaith/geiriau-mwyaf-aml" target="_blank" rel="noopener noreferrer">“geiriau-mwyaf-aml”</a>
+                gan Brifysgol Bangor / Bangor University, dan
+                <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.
+                Mae'r rhestr wedi'i hidlo, ei rhagbrosesu a'i thrawsnewid.
+            </p>
+        </div>
+        <a href="https://github.com/rhodcodes/Cyfrinair" target="_blank" rel="noopener noreferrer">
+            Prosiect ar GitHub
+        </a>
+    </footer>
+</main>
