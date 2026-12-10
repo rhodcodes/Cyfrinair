@@ -81,7 +81,7 @@ Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/2?length=20&include
 Example response:
 
 ```json
-["VQ2m7cN9Jg4tX6pR3wKs", "aK8vD5nH2qM7zF4cP9rT"]
+["VQ2m7cN9Jg4tX6pR3wKx", "aK7vD6nH2qM7zF4cP9rT"]
 ```
 
 ### Welsh passphrases
