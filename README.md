@@ -54,6 +54,12 @@ Example:
 curl 'https://api.cyfrinair.cymru/password/2?length=20&includeSymbols=false'
 ```
 
+PowerShell:
+
+```powershell
+Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/2?length=20&includeSymbols=false'
+```
+
 Example response:
 
 ```json
@@ -77,6 +83,12 @@ Example:
 curl 'https://api.cyfrinair.cymru/passphrase/2?words=5&separator=.&digitPlacement=EveryWord&casing=Lower'
 ```
 
+PowerShell:
+
+```powershell
+Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/passphrase/2?words=5&separator=.&digitPlacement=EveryWord&casing=Lower'
+```
+
 Example response:
 
 ```json
@@ -95,6 +107,12 @@ Example:
 
 ```sh
 curl 'https://api.cyfrinair.cymru/pin/3?length=6'
+```
+
+PowerShell:
+
+```powershell
+Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/pin/3?length=6'
 ```
 
 Example response:
