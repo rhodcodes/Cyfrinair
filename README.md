@@ -7,6 +7,24 @@ The browser app is available at [cyfrinair.cymru](https://cyfrinair.cymru), and 
 API is at [api.cyfrinair.cymru](https://api.cyfrinair.cymru). The API's interactive
 reference is available at [`/docs`](https://api.cyfrinair.cymru/docs).
 
+## Privacy by design
+
+The browser generator uses Blazor WebAssembly so generation runs locally in your
+browser rather than sending your chosen password to a server. This reduces who can
+see it, but cannot protect it from a compromised device, browser extension, clipboard,
+or malicious code served to the browser.
+
+The API generates values on the server, so the server can see every candidate it
+returns. The API code does not explicitly log requests or generated values, but
+framework, hosting, or intermediary logs may record request metadata. Use HTTPS
+and avoid logging or exposing responses in your own application.
+
+To make the final choice less apparent to the API operator, you can request multiple
+candidates (for example, `/password/100`) and select one locally using a
+cryptographically secure random choice. This does not hide the candidate list from
+the server or anyone with access to the response; it only leaves the server uncertain
+which candidate you selected. Keep the selection and candidate list private.
+
 ## Run locally
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), then
