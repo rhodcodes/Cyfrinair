@@ -92,7 +92,7 @@ Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/passphrase/2?words=5&separat
 Example response:
 
 ```json
-["afal3.coed2.awyr8.bryn1.dŵr6", "haul5.tŷ4.afon7.cath2.bara9"]
+["afal3.coed2.awyr8.bryn1.dwr6", "haul5.ty4.afon7.cath2.bara9"]
 ```
 
 ### PINs
