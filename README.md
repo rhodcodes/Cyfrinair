@@ -7,48 +7,6 @@ The browser app is available at [cyfrinair.cymru](https://cyfrinair.cymru), and 
 API is at [api.cyfrinair.cymru](https://api.cyfrinair.cymru). The API's interactive
 reference is available at [`/docs`](https://api.cyfrinair.cymru/docs).
 
-## Privacy by design
-
-The browser generator uses Blazor WebAssembly so generation runs locally in your
-browser rather than sending your chosen password to a server. This reduces who can
-see it, but cannot protect it from a compromised device, browser extension, clipboard,
-or malicious code served to the browser.
-
-The API generates values on the server, so the server can see every candidate it
-returns. The API code does not explicitly log requests or generated values, but
-framework, hosting, or intermediary logs may record request metadata. Use HTTPS
-and avoid logging or exposing responses in your own application.
-
-To make the final choice less apparent to the API operator, you can request multiple
-candidates (for example, `/password/100`) and select one locally using a
-cryptographically secure random choice. This does not hide the candidate list from
-the server or anyone with access to the response; it only leaves the server uncertain
-which candidate you selected. Keep the selection and candidate list private.
-
-## Run locally
-
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), then
-run the API from the repository root:
-
-```sh
-dotnet run --project Cyfrinair.Api --launch-profile http
-```
-
-The API will be available at `http://localhost:5209`. Open
-<http://localhost:5209/docs> for its interactive API reference.
-
-To run the browser app locally, use a second terminal:
-
-```sh
-dotnet run --project Cyfrinair.BlazorWasm
-```
-
-Run the test suite with:
-
-```sh
-dotnet test --solution Cyfrinair.slnx
-```
-
 ## API
 
 All endpoints use `GET` and return a JSON array of strings. The optional `quantity`
@@ -81,7 +39,7 @@ Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/2?length=20&include
 Example response:
 
 ```json
-["VQ2m7cN9Jg4tX6pR3wKx", "aK7vD6nH2qM7zF4cP9rT"]
+["aa4URRCkjvRZAUUWhyE3","mrMIvGefhpdQe4ymXkxC"]
 ```
 
 ### Welsh passphrases
@@ -98,19 +56,19 @@ Example response:
 Example:
 
 ```sh
-curl 'https://api.cyfrinair.cymru/passphrase/2?words=5&separator=.&digitPlacement=EveryWord&casing=Lower'
+curl 'https://api.cyfrinair.cymru/passphrase/2?words=5&separator=>&digitPlacement=EveryWord&casing=Lower'
 ```
 
 PowerShell:
 
 ```powershell
-Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/passphrase/2?words=5&separator=.&digitPlacement=EveryWord&casing=Lower'
+Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/passphrase/2?words=5&separator=>&digitPlacement=EveryWord&casing=Lower'
 ```
 
 Example response:
 
 ```json
-["afal3.coed2.awyr8.bryn1.dwr6", "haul5.ty4.afon7.cath2.bara9"]
+"brofiad9>gwir1>gwledig3>berfformio5>cerddi0","atoch6>ceir9>undeb5>parcio4>popeth0"]
 ```
 
 ### PINs
@@ -142,6 +100,31 @@ Example response:
 Invalid parameter values return HTTP `400 Bad Request`. Use HTTPS when calling the
 hosted API.
 
+## Privacy by design
+
+The browser generator uses Blazor WebAssembly so generation runs locally in your
+browser rather than sending your chosen password to a server. This reduces who can
+see it, but cannot protect it from a compromised device, browser extension, clipboard,
+or malicious code served to the browser.
+
+The API generates values on the server, so the server can see every candidate it
+returns. The API code does not explicitly log requests or generated values, but
+framework, hosting, or intermediary logs may record request metadata. Use HTTPS
+and avoid logging or exposing responses in your own application.
+
+To make the final choice less apparent to the API operator, you can request multiple
+candidates (for example, `/password/100`) and select one locally using a
+cryptographically secure random choice. This does not hide the candidate list from
+the server or anyone with access to the response; it only leaves the server uncertain
+which candidate you selected. Keep the selection and candidate list private.
+
+For example:
+
+```powershell
+$response = Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/100' | Get-SecureRandom -Count 1
+
+Returns: uw)@3Y]j6euC4@b(xW+?)wd4}
+```
 ## Licenses
 
 The Cyfrinair.Cymru project is licensed under the [MIT License](LICENSE).
