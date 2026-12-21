@@ -1,0 +1,215 @@
+@page "/api-docs"
+
+<PageTitle>Dogfennaeth API - Cyfrinair.Cymru</PageTitle>
+
+<SitePage Class="api-docs-page">
+    <header class="api-docs-header">
+        <p class="eyebrow">API i ddatblygwyr</p>
+        <h1>Dogfennaeth <span>API</span></h1>
+        <p>
+            Gall rhaglenni a sgriptiau ddefnyddio gwasanaeth RESTful Cyfrinair i gynhyrchu
+            cyfrineiriau, ymadroddion cyfrinachol Cymraeg a rhifau PIN.
+        </p>
+    </header>
+
+    <div class="api-docs-layout">
+        <nav class="api-docs-index" aria-label="Mynegai dogfennaeth yr API">
+            <h2>Mynegai</h2>
+            <a href="#trosolwg">Trosolwg</a>
+            <a href="#url-sail">URL sail</a>
+            <a href="#cyfrineiriau">Cyfrineiriau</a>
+            <a href="#ymadroddion">Ymadroddion cyfrinachol</a>
+            <a href="#pins">PINs</a>
+            <a href="#codau-ymateb">Codau ymateb</a>
+            <a href="#preifatrwydd">Preifatrwydd</a>
+        </nav>
+
+        <article class="api-docs-content">
+            <section id="trosolwg" class="api-doc-section">
+                <h2>Trosolwg</h2>
+                <p>
+                    Mae'r API yn ddychweliadol REST ac yn dychwelyd data JSON. Nid oes angen allwedd
+                    API na thrwydded i ddefnyddio'r gwasanaethau hyn. Mae pob cais yn cael ei wneud
+                    trwy <code>GET</code> ac ni all fod yn fwy na 1,000 o werthoedd i bob cais.
+                </p>
+                <p>
+                    Mae'r API wedi'i gynllunio ar gyfer mewnosod uniongyrchol mewn rhaglenni neu
+                    sgriptiau. Defnyddiwch HTTPS ym mhob defnydd cynhyrchu.
+                </p>
+            </section>
+
+            <section id="url-sail" class="api-doc-section">
+                <h3>URL sail</h3>
+                <p>Mae'r holl endpoints isod ar gael dan yr URL sail canlynol:</p>
+                <pre><code>https://api.cyfrinair.cymru</code></pre>
+                <p>
+                    Mae enghreifftiau isod yn dangos y rhan unigryw o bob llwybr. Er enghraifft,
+                    mae <code>/password/2</code> ar yr URL sail yn gyfystyr ag:
+                </p>
+                <pre><code>https://api.cyfrinair.cymru/password/2</code></pre>
+                <a class="api-doc-link" href="https://api.cyfrinair.cymru/docs" target="_blank" rel="noopener noreferrer">
+                    Agor dogfennaeth rhyngweithiol OpenAPI
+                </a>
+            </section>
+
+            <section id="cyfrineiriau" class="api-doc-section">
+                <h2>Cyfrineiriau</h2>
+                <p>Yn cynhyrchu un neu fwy o gyfrineiriau.</p>
+                <code class="api-endpoint">GET /password/{quantity?}</code>
+
+                <h3>Paramedrau llwybr</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Paramedr</th><th>Diofyn</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>quantity</code></td><td><code>1</code></td><td>Rhwng 1 ac 1,000. Nifer y cyfrineiriau i'w dychwelyd.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Paramedrau ymholiad</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Paramedr</th><th>Diofyn</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>length</code></td><td><code>25</code></td><td>Nifer y nodau ym mhob cyfrinair; rhwng 5 ac 1,000.</td></tr>
+                            <tr><td><code>includeDigits</code></td><td><code>true</code></td><td>A ddylid cynnwys digidau?</td></tr>
+                            <tr><td><code>includeSymbols</code></td><td><code>true</code></td><td>A ddylid cynnwys symbolau?</td></tr>
+                            <tr><td><code>includeAmbiguousChars</code></td><td><code>false</code></td><td>A ddylid cynnwys nodau sy'n anodd eu gwahaniaethu?</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Enghraifft</h3>
+                <pre><code>GET https://api.cyfrinair.cymru/password/2?length=20&amp;includeSymbols=false</code></pre>
+
+                <h3>Ymateb</h3>
+                <pre><code>[
+  "aa4URRCkjvRZAUUWhyE3",
+  "mrMIvGefhpdQe4ymXkxC"
+]</code></pre>
+
+                <h3>Defnyddio o'r llinell orchymyn</h3>
+                <div class="api-code-grid">
+                    <div>
+                        <h4>curl</h4>
+                        <pre><code>curl 'https://api.cyfrinair.cymru/password/2?length=20&amp;includeSymbols=false'</code></pre>
+                    </div>
+                    <div>
+                        <h4>PowerShell</h4>
+                        <pre><code>Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/2?length=20&amp;includeSymbols=false'</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ymadroddion" class="api-doc-section">
+                <h2>Ymadroddion cyfrinachol Cymraeg</h2>
+                <p>Yn cynhyrchu un neu fwy o ymadroddion cyfrinachol o restr o eiriau Cymraeg.</p>
+                <code class="api-endpoint">GET /passphrase/{quantity?}</code>
+
+                <h3>Paramedrau llwybr</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Paramedr</th><th>Diofyn</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>quantity</code></td><td><code>1</code></td><td>Rhwng 1 ac 1,000. Nifer yr ymadroddion i'w dychwelyd.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Paramedrau ymholiad</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Paramedr</th><th>Diofyn</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>words</code></td><td><code>4</code></td><td>Nifer y geiriau; rhwng 1 ac 1,000.</td></tr>
+                            <tr><td><code>separator</code></td><td><code>-</code></td><td>Y nod a ddefnyddir rhwng geiriau.</td></tr>
+                            <tr><td><code>digitPlacement</code></td><td><code>Once</code></td><td><code>Once</code>, <code>None</code> neu <code>EveryWord</code>.</td></tr>
+                            <tr><td><code>casing</code></td><td><code>Upper</code></td><td><code>Upper</code> (priflythrennau cyntaf), <code>Lower</code> neu <code>Random</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Enghraifft</h3>
+                <pre><code>GET https://api.cyfrinair.cymru/passphrase/2?words=5&amp;separator=%3E&amp;digitPlacement=EveryWord&amp;casing=Lower</code></pre>
+
+                <h3>Ymateb</h3>
+                <pre><code>[
+  "brofiad9&gt;gwir1&gt;gwledig3&gt;berfformio5&gt;cerddi0",
+  "atoch6&gt;ceir9&gt;undeb5&gt;parcio4&gt;popeth0"
+]</code></pre>
+            </section>
+
+            <section id="pins" class="api-doc-section">
+                <h2>PINs</h2>
+                <p>Yn cynhyrchu un neu fwy o rifau PIN digidol.</p>
+                <code class="api-endpoint">GET /pin/{quantity?}</code>
+
+                <h3>Paramedrau llwybr</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Paramedr</th><th>Diofyn</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>quantity</code></td><td><code>1</code></td><td>Rhwng 1 ac 1,000. Nifer y PINiau i'w dychwelyd.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Paramedrau ymholiad</h3>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Paramedr</th><th>Diofyn</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>length</code></td><td><code>4</code></td><td>Nifer y digidau ym mhob PIN; rhwng 1 ac 1,000.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Enghraifft</h3>
+                <pre><code>GET https://api.cyfrinair.cymru/pin/3?length=6</code></pre>
+
+                <h3>Ymateb</h3>
+                <pre><code>[
+  "482061",
+  "739514",
+  "205873"
+]</code></pre>
+            </section>
+
+            <section id="codau-ymateb" class="api-doc-section">
+                <h2>Codau ymateb</h2>
+                <p>Mae'r API yn defnyddio codau statws HTTP semantig i ddangos canlyniad cais.</p>
+                <div class="api-table-wrap">
+                    <table>
+                        <thead><tr><th>Cod</th><th>Disgrifiad</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>200</code></td><td>Llwyddiant — mae arae JSON o linynnau wedi'i dychwelyd.</td></tr>
+                            <tr><td><code>400</code></td><td>Cais annilys — mae gwerth paramedr y tu allan i'r ystod, neu mae enum annilys wedi'i ddarparu.</td></tr>
+                            <tr><td><code>404</code></td><td>Heb ganfod llwybr.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Mae ymatebion 400 yn cynnwys testun eglurhaol, er enghraifft:</p>
+                <pre><code>Quantity must be between 1 and 1000.</code></pre>
+            </section>
+
+            <section id="preifatrwydd" class="api-doc-section api-privacy-section">
+                <h2>Preifatrwydd a chyfyngiadau</h2>
+                <p>
+                    Mae'r API yn cynhyrchu gwerthoedd ar y gweinydd, felly gall y gweinydd weld y
+                    ceisiadau a'r canlyniadau a ddychwelir. Gall logiau platfform cynnal neu
+                    gyfryngau rhwydwaith gofnodi manylion ceisiadau.
+                </p>
+                <p>
+                    Gall dewis un ymgeisydd ar ôl galw am restr fwy gynnig rhybudd bach, ond nid yw'n
+                    ychwanegu datgeliad preifatrwydd y tu hwnt i'r API; mae'r rhestr ymgeiswyr
+                    gwreiddiol yn aros yn weledig i'r gweinydd.
+                </p>
+                <pre><code>$response = Invoke-RestMethod -Uri 'https://api.cyfrinair.cymru/password/100' | Get-SecureRandom -Count 1</code></pre>
+            </section>
+        </article>
+    </div>
+
+    <p class="api-https-note">Defnyddiwch HTTPS wrth alw'r API a gynhelir.</p>
+
+</SitePage>
